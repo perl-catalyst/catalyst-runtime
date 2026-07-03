@@ -37,6 +37,7 @@ my %META = (
         'HTML::HeadParser'      => 0,
         'HTTP::Body'            => '1.22',
         'HTTP::Headers'         => '1.64',
+        'HTTP::Request::Common' => '7.03',
         'HTTP::Request'         => '5.814',
         'HTTP::Response'        => '5.813',
         'Module::Pluggable'     => '4.7',
