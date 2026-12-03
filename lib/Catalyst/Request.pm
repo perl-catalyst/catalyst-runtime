@@ -337,7 +337,10 @@ sub prepare_body_parameters {
 
     my $params;
     my %part_data = %{$self->_body->part_data};
-    if(scalar %part_data && !$c->config->{skip_complex_post_part_handling}) {
+    # $c is undef when this runs as the lazy builder for body_parameters
+    # (Moose calls builders with no arguments), as every other $c use here
+    # already allows for.
+    if(scalar %part_data && !($c && $c->config->{skip_complex_post_part_handling})) {
       foreach my $key (keys %part_data) {
         my $proto_value = $part_data{$key};
         my ($val, @extra) = (ref($proto_value)||'') eq 'ARRAY' ? @$proto_value : ($proto_value);

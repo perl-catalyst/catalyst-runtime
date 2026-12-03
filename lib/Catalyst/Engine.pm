@@ -484,7 +484,7 @@ Sets up parameters from body.
 sub prepare_body_parameters {
     my ( $self, $c ) = @_;
 
-    $c->request->prepare_body_parameters;
+    $c->request->prepare_body_parameters($c);
 }
 
 =head2 $self->prepare_parameters($c)
