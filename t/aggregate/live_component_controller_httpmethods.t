@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 use Test::More;
-use HTTP::Request::Common qw/GET POST DELETE PUT/;
+use HTTP::Request::Common qw/GET POST DELETE HEAD PATCH PUT QUERY/;
 
 use FindBin;
 use lib "$FindBin::Bin/../lib";
@@ -26,8 +26,20 @@ is(request(DELETE '/httpmethods/baz')->content, 'any');
 
 is(request(GET    '/httpmethods/chained_get')->content,    'chained_get');
 is(request(POST   '/httpmethods/chained_post')->content,   'chained_post');
+is(request(PATCH  '/httpmethods/chained_patch')->content,  'chained_patch');
 is(request(PUT    '/httpmethods/chained_put')->content,    'chained_put');
 is(request(DELETE '/httpmethods/chained_delete')->content, 'chained_delete');
+is(request(QUERY  '/httpmethods/chained_query')->content,  'chained_query');
+is(request(HEAD   '/httpmethods/chained_head')->header('Action'), 'chained_head');
+
+# actions with wrong HTTP method return default action
+is(request(POST   '/httpmethods/chained_get')->content,    'default');
+is(request(GET    '/httpmethods/chained_post')->content,   'default');
+is(request(GET    '/httpmethods/chained_head')->content,   'default');
+is(request(GET    '/httpmethods/chained_patch')->content,  'default');
+is(request(GET    '/httpmethods/chained_put')->content,    'default');
+is(request(GET    '/httpmethods/chained_delete')->content, 'default');
+is(request(GET    '/httpmethods/chained_query')->content,  'default');
 
 is(request(GET    '/httpmethods/get_put_post_delete')->content, 'get2');
 is(request(POST   '/httpmethods/get_put_post_delete')->content, 'post2');

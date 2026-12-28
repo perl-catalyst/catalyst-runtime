@@ -50,12 +50,25 @@ sub chained_post :Chained('base') Args(0) POST {
     pop->res->body('chained_post');
 }
 
+sub chained_head :Chained('base') Args(0) HEAD {
+    pop->res->header( Action => 'chained_head' ); # can't send response content in HEAD
+}
+
+sub chained_patch :Chained('base') Args(0) PATCH {
+    pop->res->body('chained_patch');
+}
+
 sub chained_put :Chained('base') Args(0) PUT {
     pop->res->body('chained_put');
 }
 
 sub chained_delete :Chained('base') Args(0) DELETE {
     pop->res->body('chained_delete');
+}
+
+sub chained_query :Chained('base') Args(0) Method(QUERY) {
+    my ($self, $c) = @_;
+    $c->res->body('chained_query');
 }
 
 sub get_or_put :Chained('base') PathPart('get_put_post_delete') CaptureArgs(0) GET PUT { }

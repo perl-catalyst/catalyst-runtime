@@ -1,5 +1,7 @@
 This file documents the revision history for Perl extension Catalyst.
 
+  - add RFC 10008 HTTP QUERY method, see https://datatracker.ietf.org/doc/rfc10008/
+
 5.90132 - 2024-11-08
   - Add Czech translation to error page
   - Fixed incorrectly documented config option: ignore_frontend_proxy
