@@ -895,7 +895,7 @@ The following is exactly the same:
 
 =head2 DELETE
 
-=head2 OPTION
+=head2 OPTIONS
 
 =head2 HEAD
 
